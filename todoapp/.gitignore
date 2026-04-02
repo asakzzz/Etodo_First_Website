@@ -1,0 +1,6 @@
+*.Identifier
+*:Zone
+node_modules/
+.env
+.history
+.test

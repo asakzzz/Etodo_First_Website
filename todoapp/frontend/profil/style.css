@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Momo+Trust+Display&display=swap');
+
+/* navbar */
+.slide-tabs {
+  position: relative;
+  display: flex;
+  gap: 15px;
+  width: fit-content;
+  padding: 4px;
+  background: white;
+}
+
+.slide-tabs li {
+  position: relative;
+  z-index: 10;
+  list-style: none;
+  font-size: 1rem;
+  text-transform: uppercase;
+  color: white;
+  mix-blend-mode: difference;
+}
+
+.cursor {
+  position: absolute;
+  background: black;
+  border-radius: 100px;
+  transition: all 0.25s ease;
+}
+
+.tab-link {
+  color: white;
+  text-decoration: none;
+}
+
+@media (min-width: 768px) {
+  .slide-tabs li {
+    padding: 15px 30px;
+    font-size: 18px;
+  }
+
+  .cursor {
+    height: 50px;
+  }
+}
+
+/* profil */
+body {
+  margin: 0;
+  font-family: 'Momo Trust Display', Arial, sans-serif;
+  background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.container{
+  text-align: center;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  padding: 30px 40px;
+  max-width: 30rem;
+  width: 30rem;
+  background-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  color: #000;
+  overflow: hidden;  
+}
+
+.forms-container {
+  position: relative;
+  height: 30rem;
+  overflow: hidden;
+  right:1.3rem;
+  margin: 1rem auto;
+}
+
+.button-box {
+    display: flex;
+    flex-direction: row;
+    position: relative;
+    justify-content: center;
+    align-items:center;
+    margin: 20px auto;
+    gap: 1rem;
+    padding: 20px;
+    border-radius: 24px;
+    width: fit-content;
+    height: fit-content;
+    box-shadow: 4px 4px rgba(0, 0, 0, 0.5);
+}
+
+.button-box button {
+    background-color: rgb(0, 255, 34);
+    box-shadow: 4px 8px 16px rgba(0, 0, 0, 0.2);
+    border: none;
+    color: black;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+    font-family: 'DM Mono', monospace;
+}
+
+.button-box button:hover {
+    background-color: white;
+    transform: scale(1.05);
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(2px);
+    z-index: 999;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: rgba(0, 255, 34, 0.5);
+    padding: 25px;
+    width: 380px;
+    border-radius: 20px;
+    box-shadow: 4px 8px 16px rgba(0, 0, 0, 0.7);
+    font-family: 'DM Mono', monospace;
+    border: 2px solid black;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.modal-content label {
+    font-weight: bold;
+}
+
+/* Champs de formulaire */
+.modal-content input,
+.modal-content textarea,
+.modal-content select {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 1rem;
+    border-radius: 10px;
+    border: 2px solid black;
+    background: white;
+    font-family: 'DM Mono', monospace;
+}
+
+.modal-content textarea {
+    height: 70px;
+    resize: none;
+}
+
+/* Bouton principal (valider) */
+.modal-content button[type="submit"],
+#closeModal {
+    background: black;
+    color: rgb(0, 255, 34);
+    border: none;
+    padding: 10px;
+    width: 100%;
+    cursor: pointer;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.modal-content button:hover {
+    transform: scale(1.05);
+    background: white;
+    color: black;
+}
+
+/*  Buttons colors  */
+#addBtn {
+    background-color: rgb(255, 255, 255);
+}
+
+#editBtn {
+    background-color: rgb(255, 255, 255);
+}
+
+#deleteBtn {
+    background-color: rgb(255, 255, 255);
+}
+
+#addBtn:hover,
+#editBtn:hover,
+#deleteBtn:hover {
+    background-color: white;
+    transform: scale(1.05);
+}
+
+/* Bouton Annuler */
+#closeModal,
+.cancel-btn {
+    background-color: rgb(0, 255, 34);
+    color: black;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.2s;
+    font-family: 'DM Mono', monospace;
+    margin-top: 0.5rem;
+}
+
+#closeModal:hover,
+.cancel-btn:hover {
+    background-color: white;
+    transform: scale(1.05);
+}

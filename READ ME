@@ -1,0 +1,14 @@
+Pour que le code fonctionne , il faut changer des variables dans le code.
+Ce fichier est confidentiel et vous a été transmit car les créateurs vous font confiance.
+Ne pas divulguer.
+
+
+Pour que le code fonctionne , vous pouvez créer une file .env dans /todoapp avec le contenu affiché si dessous
+
+MYSQL_DATABASE=etodo
+MYSQL_HOST=db #change serv if need to //last was localhost
+MYSQL_USER=asakz
+MYSQL_ROOT_PASSWORD=123
+MYSQL_PASSWORD=123
+PORT=5500
+SECRET=verysecretandlongkeymeanttoencodethings #used for the JSON Web Token, need to be changed

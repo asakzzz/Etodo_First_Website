@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Momo+Trust+Display&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Momo Trust Display', Arial, sans-serif;
+  background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* nav*/
+.slide-tabs {
+  position: relative;
+  display: flex;
+  gap: 15px;
+  width: fit-content;
+  margin: 20px auto;
+  padding: 4px;
+  background: white;
+}
+
+.slide-tabs li {
+  position: relative;
+  z-index: 10;
+  list-style: none;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: white;
+  mix-blend-mode: difference;
+}
+
+.cursor {
+  position: absolute;
+  background: black;
+  border-radius: 100px;
+  transition: all 0.25s ease;
+}
+
+.tab-link {
+  color: white;
+  text-decoration: none;
+}
+
+
+@media (min-width: 768px) {
+  .slide-tabs li {
+    padding: 15px;
+    font-size: 18px;
+  }
+
+  .cursor {
+    height: 50px;
+  }
+}
+
+/* login et register*/
+.container{
+  text-align: center;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  padding: 30px;
+  max-width: 25rem;
+  width: 90%;
+  height: fit-content;
+  background-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  color: #000;
+  overflow: hidden;
+}
+
+.forms-container {
+  position: relative;
+  width: 100%;
+  height: 35rem;
+  overflow: hidden;
+}
+
+#login,
+#register {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  left: 0;
+  transition: 0.5s ease-in-out;
+}
+
+#login {
+  left: 0;
+}
+
+#register {
+  left: 100%;
+}
+
+.input-field {
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.input-field input {
+  width: 80%;
+  padding: 0.9rem 1.2rem;
+  border-radius: 35px;
+  font-size: 18px;
+  background-color: rgba(0, 0, 0, 0.12);
+  color: #000000;
+}
+
+.btn {
+  width: 100%;
+  padding: 0.9rem;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 35px;
+  color: #000;
+  font-weight: 700;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: rgb(255, 72, 0);
+  color: white;
+}
+
+.btn.transparent {
+  margin-top: 10px;
+  background-color: rgb(255, 72, 0);
+}
+
+.bottom-text {
+  margin-top: 25px;
+  background:rgb(255, 255, 255);
+}

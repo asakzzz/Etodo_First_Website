@@ -1,0 +1,43 @@
+services:
+  db:
+    image: mysql
+    container_name: db
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    env_file:    
+      - .env
+      # à retirer 
+
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./e_todo.sql:/docker-entrypoint-initdb.d/etodo.sql
+
+  back:
+    build:
+      context: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "5500:5500"
+    env_file:
+      - .env
+      # à retirer 
+
+    restart: always
+  front:
+    build:
+      context: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - back

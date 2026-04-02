@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <ul class="slide-tabs" id="tabs">
+    <li><a href="../acceuil/accueil.html" class="tab-link">Accueil</a></li>
+    <li><a href="../dashboard/dashboard.html" class="tab-link">Dashboard</a></li>
+    <div class="cursor" id="cursor"></div>
+  </ul>
+
+  <div class="container">
+    <div id="test" class="forms-container">
+      <div class="profil">
+        <h1>Bienvenue</h1>
+        <h2></h2>
+        <p id="idemail">Email : Chargement...</p>
+        <p id="idnom">Nom : Chargement...</p>
+        <p id="idprenom">Prénom : Chargement...</p>
+        <p id="id">Id : Chargement...</p>
+        <p id="idcreated">Crée : Chargement...</p>
+      </div>
+    </div>
+    <aside class="button-box">
+      <button id="displayBtn">Afficher</button>
+      <button id="editBtn">Modifier</button>
+      <button id="deleteBtn">Supprimer</button>
+    </aside>
+  </div>
+  <div id="displayModal" class="modal hidden">
+    <div class="modal-content">
+      <form id="displayForm">
+        <input id="idDisplay" type="number" placeholder="ID" name="idDisplay" value="1"/>
+        <button type="submit">OK</button>
+        <button type="button" id="closeDisplay">Annuler</button>
+      </form>
+    </div>
+  </div>
+  <script>
+    const form2 = document.querySelector("#displayForm");
+    form2.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const displayId = data.get("idDisplay")
+
+      fetch("http://localhost:5500/user/:id", {
+        method: "GET",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        // body: JSON.stringify({}),
+      });
+      $("displayModal").classList.add("hidden");
+      loadData(displayId);
+    });
+  </script>
+
+  <!--edit modal-->
+  <div id="editModal" class="modal hidden">
+    <div class="modal-content">
+
+      <form id="editForm">
+
+        <label>Email</label>
+        <input id="edit_email" required name="edit_email">
+
+        <label>Nom :</label>
+        <input id="edit_name" required name="edit_name">
+
+        <label>Prenom : </label>
+        <input id="edit_prenom" required name="edit_prenom">
+
+        <label>User id : "Take a look at your profile!!"</label>
+        <input type="number" id="edit_user_id" required name="edit_user_id">
+
+        <button type="submit">Ajouter</button>
+        <button type="button" class="closeAdd">Annuler</button>
+
+      </form>
+      <script>
+        const form1 = document.querySelector("#editForm");
+        form1.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const data = new FormData(e.target);
+          const email = data.get("edit_email");
+          const nom = data.get("edit_name");
+          const prenom = data.get("edit_prenom");
+          const password = data.get("edit_password")
+          const user_id = data.get("edit_user_id")
+          fetch("http://localhost:5500/user", {
+            method: "PUT",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: email,
+              password: password,
+              name: nom,
+              firstname: prenom,
+              id: user_id
+            }),
+          });
+        });
+      </script>
+    </div>
+  </div>
+
+  <!-- MODAL ID POUR SUPPRIMER -->
+  <div id="idModal" class="modal hidden">
+    <div class="modal-content">
+      <form id="deleteForm">
+        <input id="idInput" type="number" placeholder="ID" name="idInput" />
+        <button type="submit">OK</button>
+        <button type="button" id="idCancel">Annuler</button>
+      </form>
+    </div>
+  </div>
+  <script>
+    const form3 = document.querySelector("#deleteForm");
+    form3.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const todoId = data.get("idInput")
+
+      fetch("http://localhost:5500/user", {
+        method: "DELETE",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: todoId
+        }),
+      });
+      $("idModal").classList.add("hidden");
+      loadData();
+    });
+  </script>
+  <script src="script.js"></script>
+  </div>
+  </div>
+
+</body>
+
+</html>

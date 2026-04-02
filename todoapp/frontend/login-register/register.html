@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connecte-toi!</title>
+  <link rel="stylesheet" href="style.css">  
+  <link rel="stylesheet" href="../style.css"> 
+</head>
+
+<body>
+
+    <ul class="slide-tabs" id="tabs">
+      <li><a href="../acceuil/accueil.html" class="tab-link">Accueil</a></li>   
+      <li><a href="../profil/index.html" class="tab-link">Profil</a></li>    
+      <div class="cursor" id="cursor"></div>
+    </ul>
+
+  <div class="container">
+    <div class="forms-container">
+
+<!-- Login -->
+      <div class="signin" id="login">
+        <form action="" class="sign-in-form" id = "logUser">
+          <h2 class="title">Connecte-toi</h2>
+            <div class="input-field">
+              <i class="fas fa-user"></i>
+              <input type="text" id = emailLogin autocomplete="username" placeholder="Email" required name="emailLogin">
+            </div>
+              <div class="input-field">
+                <i class="fas fa-lock"></i>
+                <input type="password" name="password1" autocomplete="current-password" placeholder="Mot de passe" id="password1" required>
+                <i class="far fa-eye" id="togglePassword" style="cursor: pointer;"></i>
+              </div>
+
+          <input type="submit" value="Connecte-toi" class="btn solid">
+        </form>    
+        <script>
+      const form2 = document.querySelector("#logUser"); //dont know if this gonna work to fetch info
+      form2.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const data = new FormData(e.target);
+        const email = data.get("emailLogin");
+        const password = data.get("password1"); //may need to change this id in the future
+
+        fetch("http://localhost:5500/login", {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email, password: password }),
+        });
+      });
+    </script>
+
+
+        <div class="bottom-text">
+          <p>Tu n'as pas de compte ?</p>
+          <button class="btn transparent" id="sign-up-btn">Enregistre-toi</button>
+        </div>
+      </div>
+
+<!-- Register -->
+      <div class="signup" id="register">
+        <form action="" class="re-in-form" id = "createUser">
+          <h2 class="title">Enregistre-toi</h2>
+              <div class="input-field">
+                <i class="fas fa-user"></i>
+                <input type="text" autocomplete="email" placeholder="Email" required name="email" id = "email">
+              </div>
+              <div class="input-field">
+                <i class="fas fa-user"></i>
+                <input type="text" autocomplete="lastname" placeholder="Nom" required name="lastname" id = "lastname">
+              </div>
+              <div class="input-field">
+                <i class="fas fa-user"></i>
+                <input type="text" autocomplete="firstname" placeholder="Prénom" required name="firstname" id = "firstname">
+              </div>
+              <div class="input-field">
+                <i class="fas fa-lock"></i>
+                <input type="text" name="password" autocomplete="new-password" placeholder="Mot de passe" id="password" required>
+                <i class="far fa-eye" id="togglePassword2" style="cursor: pointer;"></i>
+              </div>
+
+          <input type="submit" value="Enregistre-toi" class="btn solid">
+        </form>
+        <script>
+      const form1 = document.querySelector("#createUser");
+      form1.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const data = new FormData(e.target);
+        const firstnameForm = data.get("firstname");
+        const lastnameForm = data.get("lastname");
+        const emailForm = data.get("email");
+        const passwordForm = data.get("password");
+
+        fetch("http://localhost:5500/register", { 
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            firstname: firstnameForm,
+            lastname: lastnameForm,
+            email: emailForm,
+            password: passwordForm,
+          }),
+        });
+      });
+    </script>
+
+        <div class="bottom-text">
+          <p>Tu as déjà un compte ?</p>
+          <button class="btn transparent" id="Connect-toi-btn">Connecte-toi</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <script src="main.js"></script>
+</body> 
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="eng">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Todo</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+      <ul class="slide-tabs" id="tabs">
+        <li>
+          <a href="../acceuil/accueil.html" class="tab-link">Accueil</a>
+        </li>
+        <li>
+          <a href="../profil/index.html" class="tab-link">Profil</a>
+        </li>    
+        <li>
+          <a href="../login-register/register.html" class="tab-link">Connecte toi</a>
+        </li>
+        <div class="cursor" id="cursor">
+
+        </div>
+      </ul>
+
+  <aside class="button-box">
+    <button id="addBtn">Ajouter</button>
+    <button id="editBtn">Modifier</button>
+    <button id="deleteBtn">Supprimer</button>
+  </aside>
+
+  <section id="card-list" class="card-list">
+<article class="card">
+        
+  </section>
+
+  <!-- MODAL AJOUTER -->
+  <div id="addModal" class="modal hidden">
+    <div class="modal-content">
+
+      <form id="addForm">
+
+        <label>Titre :</label>
+        <input id="add_title" required name="add_title">
+
+        <label>Description :</label>
+        <input id="add_description" required name="add_description">
+
+        <label>Date limite : YYYY-MM-DD</label>
+        <input type="text" id="add_due" required name="add_due">
+
+        <label>Status :</label>
+        <select id="add_status" name="add_status">
+          <option value="not started">not started</option>
+          <option value="todo">todo</option>
+          <option value="in progress">in progress</option>
+          <option value="done">done</option>
+        </select>
+
+        <label>User id : "Take a look at your profile!!"</label>
+        <input type="number" id = add_user_id required name="add_user_id">
+
+        <button type="submit">Ajouter</button>
+        <button type="button" class="closeAdd">Annuler</button>
+
+      </form>
+      <script>
+        const form1 = document.querySelector("#addForm");
+      form1.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const data = new FormData(e.target);
+        const title = data.get("add_title");
+        const description = data.get("add_description");
+        const date_limite = data.get("add_due");
+        const status = data.get("add_status");
+        const user_id = data.get('add_user_id')
+
+        fetch("http://localhost:5500/todos", { 
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            title: title,
+            description: description,
+            due_time: date_limite,
+            status: status,
+            user_id : user_id
+          }),
+        });
+      });
+      </script>
+    </div>
+  </div>
+
+  <!-- MODAL MODIFIER -->
+  <div id="editModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Modifier une To-do list</h2>
+
+      <form id="editForm">
+
+        <label>ID de la To-do list:</label>
+        <input type="number" id="edit_id" required name="edit_id">
+
+        <label>Titre :</label>
+        <input id="edit_title" required name="edit_title">
+
+        <label>Description :</label>
+        <input id="edit_description" required name="edit_description">
+
+        <label>Date limite : YYYY-MM-DD</label>
+        <input type="text" id="edit_due" required name="edit_due">
+
+        <label>Status :</label>
+        <select id="edit_status" name="edit_status">
+          <option value="not started">not started</option>
+          <option value="todo">todo</option>
+          <option value="in progress">in progress</option>
+          <option value="done">done</option>
+        </select>
+
+        <label>User id : "Take a look at your profile!!"</label>
+        <input type="number" id = edit_user_id required name="edit_user_id">
+
+        <button type="submit">Modifier</button>
+        <button type="button" class="closeEdit">Annuler</button>
+
+      </form>
+      <script>
+      const form2 = document.querySelector("#editForm");
+      form2.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const data = new FormData(e.target);
+        const Editid = data.get("edit_id");
+        const titleEdit = data.get("edit_title");
+        const descriptionEdit = data.get("edit_description");
+        const date_limiteEdit = data.get("edit_due");
+        const statusEdit = data.get("edit_status");
+        const user_idEdit = data.get("edit_user_id")
+
+        fetch("http://localhost:5500/todos", { 
+          method: "PUT",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            id : Editid,
+            title: titleEdit,
+            description: descriptionEdit,
+            due_time: date_limiteEdit,
+            status: statusEdit,
+            user_id: user_idEdit
+          }),
+        });
+      });
+    </script>
+    </div>
+  </div>
+
+  <!-- MODAL ID POUR SUPPRIMER -->
+  <div id="idModal" class="modal hidden">
+    <div class="modal-content">
+      <h2>ID du Todo à supprimer</h2>
+      <form id="deleteForm">
+        <input id="idInput" type="number" placeholder="ID" name="idInput" />
+        <button type="submit">OK</button>
+        <button type="button" id="idCancel">Annuler</button>
+      </form>
+    </div>
+  </div>
+   <script>
+      const form3 = document.querySelector("#deleteForm");
+      form3.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const data = new FormData(e.target);
+        const todoId = data.get("idInput")
+
+        fetch("http://localhost:5500/todos", { 
+          method: "DELETE",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            id : todoId
+          }),
+        });
+      });
+    </script>
+
+  <footer class="lowest">
+    Leo Girard(legoat), Yanis Cherif, Leo Balloch<br>all rights reserved
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Momo+Trust+Display&display=swap');
+
+.fond{
+  position: fixed;      
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 0.9;
+}
+
+
+/* navbar*/
+body {
+  background: #ffffff;
+  font-family: 'Momo Trust Display', Arial, sans-serif;
+  position: relative;
+  bottom:6vh;
+}
+
+.slide-tabs {
+  position: relative;
+  display: flex;
+  gap: 15px;
+  width: fit-content;
+  margin: 80px auto;
+  padding: 5px;
+  background: white;
+  border-radius: 150px;
+}
+
+.slide-tabs li {
+  position: relative;
+  z-index: 10;
+  list-style: none;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: white;
+  mix-blend-mode: difference;
+}
+
+.cursor {
+  position: absolute;
+  background: black;
+  border-radius: 100px;
+  transition: all 0.25s ease;
+}
+
+.tab-link {
+  color: white;
+  text-decoration: none;
+}
+
+
+@media (min-width: 768px) {
+  .slide-tabs li {
+    font-size: 18px;
+    padding: 15px 30px;
+  }
+
+  .cursor {
+    height: 50px;
+  }
+
+  .cont {
+    font-size: 3vw;
+    max-width: 60%;
+  }
+}
+/*content*/
+.cont {
+    font-family: 'Momo Trust Display', Arial, sans-serif;
+  position: relative;
+  margin: 20vh auto 0;
+  font-size: 4vw; 
+  text-transform: uppercase;
+  color: #fff;
+  text-align: center;
+  max-width: 80%;
+  padding: 0 10px;
+  z-index: 10;
+}
